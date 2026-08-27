@@ -1,0 +1,23 @@
+,,Grouped by stratify group,Grouped by stratify group,Grouped by stratify group,Grouped by stratify group,Grouped by stratify group,Grouped by stratify group
+,,Missing,spontaneous,indicated,all preterm,term,overall
+n,,,1103,1081,2458,18169,20685
+"race9c, n (%)",1:Single race-White,,445 (40.3),379 (35.1),919 (37.4),8212 (45.2),9157 (44.3)
+"race9c, n (%)",2:Single race-Black,,69 (6.3),88 (8.1),176 (7.2),977 (5.4),1157 (5.6)
+"race9c, n (%)",3:Single race-Latina,,157 (14.2),216 (20.0),423 (17.2),1577 (8.7),2008 (9.7)
+"race9c, n (%)",4:Single race-Asian/Pacific Islander,,216 (19.6),168 (15.5),423 (17.2),4528 (24.9),4963 (24.0)
+"race9c, n (%)",5:Single race-Native,,3 (0.3),3 (0.3),8 (0.3),48 (0.3),56 (0.3)
+"race9c, n (%)",6:Mul race-Latina + other race,,51 (4.6),51 (4.7),118 (4.8),727 (4.0),845 (4.1)
+"race9c, n (%)",7:Mul race-other races,,25 (2.3),19 (1.8),49 (2.0),438 (2.4),490 (2.4)
+"race9c, n (%)",8:Other race,,66 (6.0),74 (6.8),159 (6.5),1083 (6.0),1246 (6.0)
+"race9c, n (%)",9:Unknown,,71 (6.4),83 (7.7),183 (7.4),579 (3.2),763 (3.7)
+"MATAGE, median [min,max]",,6,"33.0 [15.0,54.0]","33.0 [16.0,49.0]","33.0 [15.0,54.0]","33.0 [14.0,55.0]","33.0 [14.0,55.0]"
+"MATAGE_sd, mean (SD)",,6,32.0 (5.9),32.3 (6.3),32.0 (6.1),32.9 (5.2),32.8 (5.3)
+"INSPRIVATE, n (%)",1:Yes,,807 (73.2),770 (71.2),1763 (71.7),14388 (79.2),16185 (78.2)
+"INSPRIVATE, n (%)",0:No,,203 (18.4),249 (23.0),504 (20.5),2071 (11.4),2586 (12.5)
+"INSPRIVATE, n (%)",None,,93 (8.4),62 (5.7),191 (7.8),1710 (9.4),1914 (9.3)
+,,,,,,,
+,,,,,,,
+"MATEDUC_simplified, n (%)",college,,618 (56.0),451 (41.7),1160 (47.2),13737 (75.6),14938 (72.2)
+"MATEDUC_simplified, n (%)",12th_grade,,326 (29.6),395 (36.5),799 (32.5),3030 (16.7),3840 (18.6)
+"MATEDUC_simplified, n (%)",less_than_12th_grade,,59 (5.3),75 (6.9),151 (6.1),290 (1.6),442 (2.1)
+"MATEDUC_simplified, n (%)",None,,100 (9.1),160 (14.8),348 (14.2),1111 (6.1),1464 (7.1)
