@@ -1,0 +1,133 @@
+---
+title: "54_visualize_results.Rmd"
+output: html_document
+date: '2022-09-27'
+---
+
+```{r setup, include = FALSE}
+
+knitr::opts_chunk$set(echo = TRUE)
+
+library(readr)
+library(dplyr)
+library(table1)
+library(ggplot2)
+library(scales)
+
+```
+
+### Load data
+
+```{r, message = FALSE}
+
+load("data/cohorts/v26_RPL.rda")
+load("data/cohorts/v26_C.rda")
+load("data/trajectories/fresh/RPL_pregs.rda")
+load("data/trajectories/fresh/C_pregs.rda")
+load("data/trajectories/fresh/RPL_outcomes.rda")
+load("data/conditions/fresh/rpl_control/stats_rpl_control.rda")
+load("data/conditions/fresh/pl_lb/stats_pl_lb.rda")
+load("data/umap/rpl_control/umap_coords.rda")
+load("data/conditions/fresh/rpl_control/co.rda")
+load("data/conditions/fresh/pl_lb/co.rda")
+RPL_visit_occurrence <- read_tsv("data/raw_omop/health_histories/RPL_visit_occurrence.txt")
+FTB_visit_occurrence <- read_tsv("data/raw_omop/health_histories/FTB_visit_occurrence.txt")
+
+```
+
+### Demographics tables
+
+```{r}
+
+# RPL vs control
+all_patients_rpl_control <- mutate(RPL, cohort = "RPL") %>%
+  rbind(mutate(C, cohort = "C"))
+table1(~ age_t0 + gender + race + ethnicity | cohort, data = all_patients_rpl_control)
+
+# PL vs LB
+all_patients_pl_lb <- mutate(filter(RPL_outcomes, last_loss == TRUE), outcome = "loss") %>%
+  rbind(mutate(filter(RPL_outcomes, first_birth == TRUE), outcome = "birth"))
+table1(~ age_at_conception + gender + race + ethnicity | outcome, data = all_patients_pl_lb)
+
+
+```
+
+### Reproductive trajectories barplots
+
+```{r}
+
+# C
+ggplot() +
+  geom_bar(aes(table(C_pregs$person_id), y=(..count..)/sum(..count..)), fill = "salmon", color = "salmon") +
+  scale_x_continuous(name = "Number of pregnancy outcomes", breaks = seq(1,10,1), limits = c(0,10)) +
+  scale_y_continuous(name = "Percentage of control patients", labels = percent) +
+  theme_minimal() +
+  ggtitle("Control: pregnancy outcomes")
+ggsave("figures/fresh/trajectories/C_num_pregs.png", width = 4, height = 3)
+
+# RPL stacked barplot
+RPL_preg_counts <- group_by(RPL_pregs, person_id, outcome) %>%
+  dplyr::summarise(num = n()) %>%
+  ungroup() %>%
+  select(person_id, outcome, num) %>%
+  distinct()
+ggplot(RPL_preg_counts) +
+  geom_bar(aes(x = num, y = (..count..)/sum(..count..), fill = outcome)) +
+  scale_x_continuous(name = "Number of pregnancy outcomes", breaks = seq(1,10,1), limits = c(0,10)) +
+  scale_y_continuous(name = "Percentage of RPL patients", labels = percent) +
+  scale_fill_manual(values = c("salmon", "slateblue1")) +
+  theme_minimal() +
+  ggtitle("RPL: pregnancy outcomes")
+ggsave("figures/fresh/trajectories/RPL_num_pregs.png", width = 5, height = 3)
+
+```
+
+### Healthcare utilization tables
+
+```{r}
+
+
+
+```
+
+### UMAPs
+
+```{r}
+
+# Pull together umap info
+umap_coords <- umap_coords %>%
+  left_join(rbind(mutate(RPL, cohort = "RPL"), mutate(C, cohort = "control")))
+
+# Cohort
+ggplot(umap_coords) +
+  geom_point(aes(x = x, y = y, color = cohort)) +
+  theme_minimal() +
+  scale_color_manual(values=c("steelblue1", "gold")) +
+  ggtitle("Cohort")
+ggsave("figures/fresh/umap/cohorts.png", width = 6, height = 4)
+
+# t0 age
+ggplot(umap_coords) +
+  geom_point(aes(x = x, y = y, color = age_t0)) +
+  theme_minimal() +
+  ggtitle("Age at t0")
+ggsave("figures/fresh/umap/age.png", width = 6, height = 4)
+
+# Race
+ggplot(umap_coords) +
+  geom_point(aes(x = x, y = y, color = race)) +
+  theme_minimal() +
+  ggtitle("Race")
+ggsave("figures/fresh/umap/race.png", width = 8, height = 4)
+
+# Ethnicity
+ggplot(umap_coords) +
+  geom_point(aes(x = x, y = y, color = ethnicity)) +
+  theme_minimal() +
+  ggtitle("Ethnicity")
+ggsave("figures/fresh/umap/ethnicity.png", width = 7, height = 4)
+
+```
+
+
+

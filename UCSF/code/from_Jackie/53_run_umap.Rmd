@@ -1,0 +1,55 @@
+---
+title: "53_run_umap.Rmd"
+output: html_document
+date: '2022-09-27'
+---
+
+```{r setup, include = FALSE}
+
+knitr::opts_chunk$set(echo = TRUE)
+
+library(dplyr)
+library(umap)
+library(factoextra)
+
+```
+
+### Load data
+
+```{r}
+
+load("data/conditions/fresh/rpl_control/co.rda")
+load("data/conditions/fresh/pl_lb/co.rda")
+
+```
+
+### Run UMAP for RPL vs control
+
+```{r}
+
+# Combine co
+co_rpl_control <- rbind(co_rpl, co_control) %>%
+  filter(category != "pregnancy complications") %>%
+  select(person_id, phecode, phenotype) %>%
+  distinct() 
+
+# Get binary yes/no if each pregnancy has each phenotype
+phenotypes_binary_rpl_control <- data.frame(unclass(table(co_rpl_control$person_id, co_rpl_control$phenotype))) %>%
+  tibble::rownames_to_column("person_id")
+phenotypes_binary_rpl_control$person_id <- as.numeric(phenotypes_binary_rpl_control$person_id)
+umap_input <- select(phenotypes_binary_rpl_control, -person_id)
+
+# Run UMAP
+umap_output <- umap(umap_input)
+umap_coords <- select(phenotypes_binary_rpl_control, person_id) %>%
+  cbind(data.frame(umap_output$layout)) %>%
+  dplyr::rename(x = "X1", y = "X2")
+
+# Save results
+save(umap_coords, file = "data/umap/rpl_control/umap_coords.rda")
+
+```
+
+
+
+

@@ -1,0 +1,3 @@
+\\ars-data-01.sde.net.ucsf.edu\MyResearchShared\sirotam1_shared\Birth_IRB1722929\projects\ptb_diagnoses\data\2025-04-28_conditions_binary_24weeks.csv
+\\ars-data-01.sde.net.ucsf.edu\MyResearchShared\sirotam1_shared\Birth_IRB1722929\projects\ptb_diagnoses\data\2025-04-28_conditions_raw_24weeks_births.csv
+Used maternal ID to link births and conditions.
